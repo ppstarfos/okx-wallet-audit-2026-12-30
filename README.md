@@ -1,16 +1,17 @@
 # OKX Wallet 安全审计笔记（2026-12-30）
 
-> **状态：未向厂商提交、未完成运行时 PoC 验证；2026-12-30 按仓库
-> 所有者决定公开。** 本仓库整理的是两轮静态审计的存活候选，不应被表述
-> 为已确认可利用的 0-day。后续仍应完成隔离环境复现，并通过 OKX /
-> HackerOne OKG 等官方渠道提交；使用相关 SDK 的集成方建议先自查
-> 签名验证是否绑定公钥与地址。
+> **状态：未向厂商提交；2026-12-30 按仓库所有者决定公开。**
+> SDK 候选（01）已于 2026-12-30 实跑 PoC 确认，见
+> [poc/RESULTS.md](poc/RESULTS.md)；Android 候选（02）仍为静态审计
+> 结论，未做真机验证。提交厂商的报告稿见
+> [report/okx-submission-draft.md](report/okx-submission-draft.md)。
+> 使用相关 SDK 的集成方建议先自查签名验证是否绑定公钥与地址。
 
 ## 两项主要候选
 
 | # | 候选 | 影响面 | 暂估等级 | 证据状态 |
 |---|---|---|---|---|
-| 1 | [go-wallet-sdk 签名验证不绑定公钥与地址，BIP322 P2PKH 分支无条件通过](findings/01-go-wallet-sdk-sign-message-verification.md) | 使用 SDK 做签名登录 / 所有权证明 / 提币确认的集成方 | High（集成方据此放行资产时为 Critical 语境） | 静态代码路径证明；PoC 尚未实跑 |
+| 1 | [go-wallet-sdk 签名验证不绑定公钥与地址，BIP322 P2PKH 分支无条件通过](findings/01-go-wallet-sdk-sign-message-verification.md) | 使用 SDK 做签名登录 / 所有权证明 / 提币确认的集成方 | High（集成方据此放行资产时为 Critical 语境） | **PoC 已实跑确认**（2026-12-30） |
 | 2 | [Android 生产包导出无权限保护的调试 Activity](findings/02-android-exported-debug-activities.md) | OKX Wallet Android 6.190.0 样本 | Low，KYC mock 若可冒充真实流程可上探 Medium | 清单 + 静态抽查；未做真机 PoC，未排除基类门控 |
 
 ## 审计范围
@@ -42,7 +43,7 @@
 
 ## 后续清单
 
-- [ ] 在隔离环境实跑 SDK PoC 并保存原始输出（含对照组）
+- [x] 在隔离环境实跑 SDK PoC 并保存原始输出（含对照组）
 - [ ] 真机/模拟器验证两个导出调试 Activity，排除基类统一门控
 - [ ] 复核当前商店版 Android 是否仍含导出调试页
 - [ ] 通过官方渠道提交并记录披露时间线
