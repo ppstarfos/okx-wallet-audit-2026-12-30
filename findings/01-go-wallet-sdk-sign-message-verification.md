@@ -1,7 +1,7 @@
 # 01 — go-wallet-sdk 签名验证不绑定公钥与地址
 
 **暂估等级：** High；若集成方据此放行资产，则为 Critical 语境
-**状态：** 静态审计存活候选，PoC 尚未在隔离环境实跑，未向厂商提交
+**状态：** PoC 已于 2026-12-30 实跑确认（见 ../poc/RESULTS.md），未向厂商提交
 **对象：** `okx/go-wallet-sdk` HEAD `89c5153f4669b0d81658b37bae902b62d495d574`
 
 ## 摘要
@@ -60,10 +60,12 @@ JS 版对照（范围外，仅用于去重）：`js-wallet-sdk` 的 BIP322
 但没有 P2PKH 无条件通过分支。即 P2PKH 桩是 Go 版独有，绑定问题是
 两版共有的设计缺陷；索赔资产只写 go 版。
 
-## PoC（待隔离环境实跑）
+## PoC（已实跑确认）
 
-以下用例使用仓库自带测试向量。预期输出 `err = <nil>`，即伪造通过。
-**本轮未实际运行**，提交前应在隔离环境实跑并保存原始输出。
+以下用例使用仓库自带测试向量，2026-12-30 已在沙箱实跑：
+`err = <nil>`，伪造通过。完整用例与原始输出见
+[../poc/RESULTS.md](../poc/RESULTS.md)，攻击者自有密钥冒充
+SegWit/Taproot 地址同样通过，垃圾签名打 SegWit/Taproot 则 panic。
 
 ```go
 err := bitcoin.VerifyMessage(
